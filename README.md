@@ -1,7 +1,9 @@
 # Keypad Card
 
+<!-- ha-marketplace:exclude-start -->
 ![GitHub Release](https://img.shields.io/github/v/release/trooperthorn/ha_card_keypad?style=for-the-badge)
 ![HACS](https://img.shields.io/badge/HACS-Custom-orange.svg?style=for-the-badge)
+<!-- ha-marketplace:exclude-end -->
 
 A numeric keypad for Home Assistant dashboards that submits a code to one
 `alarm_control_panel` action and always offers Submit. The built-in alarm
@@ -58,11 +60,13 @@ so the panel reports which user's code was entered and the integration fires
 `elkm1.user_code_entered`. Other integrations may ignore a disarm on a
 disarmed panel; verify with yours.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 Add `https://github.com/trooperthorn/ha_card_keypad` to HACS as a custom
 repository of type Dashboard, download it, and HACS registers the resource.
 Manual: copy `dist/keypad-card.js` to `www/` and add it as a module resource.
+<!-- ha-marketplace:exclude-end -->
 
 ## Development
 
