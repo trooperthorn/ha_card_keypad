@@ -473,9 +473,9 @@ var ue = class {
 	_$AI(e) {
 		G(this, e);
 	}
-}, he = C.litHtmlPolyfillSupport;
-he?.(W, K), (C.litHtmlVersions ??= []).push("3.3.3");
-var ge = (e, t, n) => {
+};
+(0, C.litHtmlPolyfillSupport)?.(W, K), (C.litHtmlVersions ??= []).push("3.3.3");
+var he = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
@@ -492,7 +492,7 @@ var ge = (e, t, n) => {
 	}
 	update(e) {
 		let t = this.render();
-		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = ge(t, this.renderRoot, this.renderOptions);
+		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = he(t, this.renderRoot, this.renderOptions);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -504,17 +504,15 @@ var ge = (e, t, n) => {
 		return z;
 	}
 };
-Y._$litElement$ = !0, Y.finalized = !0, J.litElementHydrateSupport?.({ LitElement: Y });
-var _e = J.litElementPolyfillSupport;
-_e?.({ LitElement: Y }), (J.litElementVersions ??= []).push("4.2.2");
+Y._$litElement$ = !0, Y.finalized = !0, J.litElementHydrateSupport?.({ LitElement: Y }), (0, J.litElementPolyfillSupport)?.({ LitElement: Y }), (J.litElementVersions ??= []).push("4.2.2");
 // node_modules/@lit/reactive-element/decorators/property.js
-var ve = {
+var ge = {
 	attribute: !0,
 	type: String,
 	converter: y,
 	reflect: !1,
 	hasChanged: b
-}, ye = (e = ve, t, n) => {
+}, _e = (e = ge, t, n) => {
 	let { kind: r, metadata: i } = n, a = globalThis.litPropertyMetadata.get(i);
 	if (a === void 0 && globalThis.litPropertyMetadata.set(i, a = /* @__PURE__ */ new Map()), r === "setter" && ((e = Object.create(e)).wrapped = !0), a.set(n.name, e), r === "accessor") {
 		let { name: r } = n;
@@ -537,28 +535,28 @@ var ve = {
 	}
 	throw Error("Unsupported decorator location: " + r);
 };
-function be(e) {
-	return (t, n) => typeof n == "object" ? ye(e, t, n) : ((e, t, n) => {
+function ve(e) {
+	return (t, n) => typeof n == "object" ? _e(e, t, n) : ((e, t, n) => {
 		let r = t.hasOwnProperty(n);
 		return t.constructor.createProperty(n, e), r ? Object.getOwnPropertyDescriptor(t, n) : void 0;
 	})(e, t, n);
 }
 // node_modules/@lit/reactive-element/decorators/state.js
 function X(e) {
-	return be({
+	return ve({
 		...e,
 		state: !0,
 		attribute: !1
 	});
 }
 // src/config.ts
-var xe = /* @__PURE__ */ new Set([
+var ye = /* @__PURE__ */ new Set([
 	"disarm",
 	"arm_home",
 	"arm_away",
 	"arm_night",
 	"arm_vacation"
-]), Se = /* @__PURE__ */ new Set([
+]), be = /* @__PURE__ */ new Set([
 	"type",
 	"entity",
 	"action",
@@ -578,11 +576,11 @@ var xe = /* @__PURE__ */ new Set([
 	"left_icon",
 	"right_heading",
 	"right_entity"
-]), Ce = /* @__PURE__ */ new Set(["none", "shield-lock"]), we = /* @__PURE__ */ new Set(["plain", "phosphor"]), Te = /* @__PURE__ */ new Set([
+]), xe = /* @__PURE__ */ new Set(["none", "shield-lock"]), Se = /* @__PURE__ */ new Set(["plain", "phosphor"]), Ce = /* @__PURE__ */ new Set([
 	"auto",
 	"portrait",
 	"landscape"
-]), Ee = {
+]), we = {
 	disarm: "alarm_disarm",
 	arm_home: "alarm_arm_home",
 	arm_away: "alarm_arm_away",
@@ -592,15 +590,15 @@ var xe = /* @__PURE__ */ new Set([
 function Z(e, t, n, r, i, a) {
 	return e === void 0 ? t : typeof e != "number" || !Number.isInteger(e) || e < n || e > r ? (a.push(`${i} must be an integer from ${n} to ${r}`), t) : e;
 }
-function De(e) {
+function Te(e) {
 	let t = [];
 	if (typeof e != "object" || !e) return { errors: ["configuration must be a mapping"] };
 	let n = e;
-	for (let e of Object.keys(n)) Se.has(e) || t.push(`unknown option: ${e}`);
+	for (let e of Object.keys(n)) be.has(e) || t.push(`unknown option: ${e}`);
 	let r = n.entity;
 	typeof r == "string" && r.startsWith("alarm_control_panel.") || t.push("entity must be an alarm_control_panel entity id");
 	let i = n.action ?? "disarm";
-	typeof i == "string" && xe.has(i) || t.push("action must be one of disarm, arm_home, arm_away, arm_night, arm_vacation");
+	typeof i == "string" && ye.has(i) || t.push("action must be one of disarm, arm_home, arm_away, arm_night, arm_vacation");
 	let a = n.title;
 	a !== void 0 && typeof a != "string" && t.push("title must be a string");
 	let o = n.submit_label ?? "Submit";
@@ -608,9 +606,9 @@ function De(e) {
 	let s = Z(n.min_length, 4, 1, 16, "min_length", t), c = Z(n.max_length, 8, 1, 16, "max_length", t);
 	s > c && t.push("min_length cannot exceed max_length");
 	let l = Z(n.clear_after_ms, 3e4, 0, 6e5, "clear_after_ms", t), u = Z(n.key_size, 96, 48, 200, "key_size", t), d = n.layout ?? "auto";
-	typeof d == "string" && Te.has(d) || t.push("layout must be auto, portrait, or landscape");
+	typeof d == "string" && Ce.has(d) || t.push("layout must be auto, portrait, or landscape");
 	let f = n.theme ?? "plain";
-	typeof f == "string" && we.has(f) || t.push("theme must be plain or phosphor");
+	typeof f == "string" && Se.has(f) || t.push("theme must be plain or phosphor");
 	let p = n.matrix ?? !1;
 	typeof p != "boolean" && t.push("matrix must be true or false");
 	let m = n.caption;
@@ -618,7 +616,7 @@ function De(e) {
 	let h = n.fill ?? !1;
 	typeof h != "boolean" && t.push("fill must be true or false");
 	let g = n.left_icon ?? "none";
-	typeof g == "string" && Ce.has(g) || t.push("left_icon must be none or shield-lock");
+	typeof g == "string" && xe.has(g) || t.push("left_icon must be none or shield-lock");
 	for (let e of [
 		"left_heading",
 		"left_text",
@@ -651,7 +649,7 @@ function De(e) {
 	};
 }
 // src/matrix-rain.ts
-var Oe = "0123456789ABCDEF<>[]{}=+-*/%#@$&", ke = class {
+var Ee = "0123456789ABCDEF<>[]{}=+-*/%#@$&", De = class {
 	constructor(e, t, n, r) {
 		this.canvas = e, this.color = t, this.fontSize = n, this.fps = r, this.columns = [], this.timer = null, this.context = e.getContext("2d");
 	}
@@ -676,12 +674,12 @@ var Oe = "0123456789ABCDEF<>[]{}=+-*/%#@$&", ke = class {
 		else {
 			e.fillStyle = "rgba(0, 0, 0, 0.12)", e.fillRect(0, 0, t, n), e.font = `${this.fontSize}px monospace`, e.textBaseline = "top";
 			for (let t = 0; t < this.columns.length; t += 1) {
-				let r = this.columns[t] ?? 0, i = Oe[Math.floor(Math.random() * 32)] ?? "0", a = t * this.fontSize;
+				let r = this.columns[t] ?? 0, i = Ee[Math.floor(Math.random() * 32)] ?? "0", a = t * this.fontSize;
 				e.fillStyle = this.color, e.fillText(i, a, r * this.fontSize), r * this.fontSize > n && Math.random() > .96 ? this.columns[t] = Math.floor(Math.random() * -10) : this.columns[t] = r + 1;
 			}
 		}
 	}
-}, Ae = ce`<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="locked shield">
+}, Oe = ce`<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="locked shield">
   <g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
     <path d="M60 8 L104 24 V66 C104 96 84 118 60 132 C36 118 16 96 16 66 V24 Z"/>
     <path d="M60 22 L92 34 V66 C92 88 78 106 60 118 C42 106 28 88 28 66 V34 Z" stroke-width="2" opacity="0.6"/>
@@ -697,7 +695,7 @@ var Oe = "0123456789ABCDEF<>[]{}=+-*/%#@$&", ke = class {
     <ellipse cx="4" cy="96" rx="4" ry="6"/><ellipse cx="116" cy="88" rx="4" ry="6"/>
   </g>
 </svg>`;
-// \0@oxc-project+runtime@0.156.0/helpers/esm/decorate.js
+// \0@oxc-project+runtime@0.160.0/helpers/esm/decorate.js
 function Q(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
@@ -705,7 +703,7 @@ function Q(e, t, n, r) {
 	return i > 3 && a && Object.defineProperty(t, n, a), a;
 }
 // src/keypad-card.ts
-var je, Me = [
+var ke, Ae = [
 	"1",
 	"2",
 	"3",
@@ -723,7 +721,7 @@ var je, Me = [
 		super(...e), this.errors = [], this.code = "", this.busy = !1, this.notice = null, this.clearTimer = null, this.rains = [], this.resizeObserver = null;
 	}
 	setConfig(e) {
-		let t = De(e);
+		let t = Te(e);
 		this.errors = t.errors, this.config = t.config, this.code = "", this.notice = null;
 	}
 	getCardSize() {
@@ -744,7 +742,7 @@ var je, Me = [
 	updated(e) {
 		if ((e.has("config") || e.has("errors")) && (this.stopRain(), this.config?.matrix && this.errors.length === 0)) {
 			let e = this.renderRoot.querySelectorAll("canvas.rain"), t = Math.max(12, Math.round(this.config.key_size * .16));
-			this.rains = Array.from(e, (e) => new ke(e, "#33ff66", t, 12)), this.rains.forEach((e) => e.start());
+			this.rains = Array.from(e, (e) => new De(e, "#33ff66", t, 12)), this.rains.forEach((e) => e.start());
 		}
 	}
 	stopRain() {
@@ -774,7 +772,7 @@ var je, Me = [
 		let n = this.code;
 		this.code = "", this.stopClearTimer(), this.busy = !0;
 		try {
-			await t.callService("alarm_control_panel", Ee[e.action], {
+			await t.callService("alarm_control_panel", we[e.action], {
 				entity_id: e.entity,
 				code: n
 			}), this.notice = {
@@ -807,13 +805,13 @@ var je, Me = [
       ${n}
       <div class="body ${e.layout}">
         <div class="side left">
-          ${e.left_icon === "shield-lock" ? R`<div class="emblem">${Ae}</div>` : B}
+          ${e.left_icon === "shield-lock" ? R`<div class="emblem">${Oe}</div>` : B}
           ${e.left_heading ? R`<div class="heading">${e.left_heading}</div>` : B}
           ${e.left_text ? R`<div class="text">${e.left_text}</div>` : B}
           ${e.title ? R`<div class="title">${e.title}</div>` : B}
         </div>
         <div class="grid">
-          ${Me.map((e) => R`<button
+          ${Ae.map((e) => R`<button
               type="button"
               ?disabled=${t || this.busy}
               aria-label=${e}
@@ -845,7 +843,7 @@ var je, Me = [
     </ha-card>`;
 	}
 };
-je = $, je.styles = o`
+ke = $, ke.styles = o`
     :host {
       display: block;
       --kp-fg: var(--primary-text-color, inherit);
@@ -1052,7 +1050,7 @@ je = $, je.styles = o`
       color: var(--error-color, #b00020);
       white-space: pre-wrap;
     }
-  `, Q([be({ attribute: !1 })], $.prototype, "hass", void 0), Q([X()], $.prototype, "config", void 0), Q([X()], $.prototype, "errors", void 0), Q([X()], $.prototype, "code", void 0), Q([X()], $.prototype, "busy", void 0), Q([X()], $.prototype, "notice", void 0), customElements.get("keypad-card") || customElements.define("keypad-card", $), window.customCards = window.customCards ?? [], window.customCards.some((e) => e.type === "keypad-card") || window.customCards.push({
+  `, Q([ve({ attribute: !1 })], $.prototype, "hass", void 0), Q([X()], $.prototype, "config", void 0), Q([X()], $.prototype, "errors", void 0), Q([X()], $.prototype, "code", void 0), Q([X()], $.prototype, "busy", void 0), Q([X()], $.prototype, "notice", void 0), customElements.get("keypad-card") || customElements.define("keypad-card", $), window.customCards = window.customCards ?? [], window.customCards.some((e) => e.type === "keypad-card") || window.customCards.push({
 	type: "keypad-card",
 	name: "Keypad Card",
 	description: "Numeric keypad that submits a code to an alarm control panel action.",
