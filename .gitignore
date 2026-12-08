@@ -1,3 +1,7 @@
 node_modules/
 *.log
 .vite/
+# Python bytecode from running the release scripts locally. It is
+# interpreter specific and rebuilt on demand, so it never belongs in git.
+__pycache__/
+*.pyc
