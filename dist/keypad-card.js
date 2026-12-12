@@ -1055,4 +1055,4 @@ ke = $, ke.styles = o`
 	name: "Keypad Card",
 	description: "Numeric keypad that submits a code to an alarm control panel action.",
 	preview: !1
-}), console.info("%c keypad-card %c 2026.12.08.4 ", "color: white; background: #03a9f4", "");
+}), console.info("%c keypad-card %c 2026.12.12.1 ", "color: white; background: #03a9f4", "");
